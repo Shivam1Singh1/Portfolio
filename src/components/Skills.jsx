@@ -32,14 +32,41 @@ const marqueeSkills = [
   { name: "Postman", Icon: SiPostman, color: "text-[#FF6C37]" },
 ]
 
-// Mirrors the "Technical Skills" block of the resume.
+// Mirrors the "Skills" block of the profile README.
+// `blurb` is optional — a card without one just renders its chips.
 const categories = [
-  { title: "Languages", items: ["Python", "JavaScript", "C", "C++", "SQL"] },
-  { title: "Frameworks", items: ["Frappe", "ERPNext", "HRMS", "Node.js", "Express.js"] },
-  { title: "Frontend", items: ["React.js", "Vue.js", "Tailwind CSS", "Bootstrap"] },
-  { title: "Databases", items: ["MariaDB", "MySQL", "MongoDB"] },
-  { title: "Tools & Platforms", items: ["Git", "GitHub", "Linux", "Docker", "Postman", "JIRA", "VS Code"] },
-  { title: "Core CS", items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems"] },
+  {
+    title: "Languages",
+    items: ["Python", "JavaScript", "C", "C++", "SQL"],
+  },
+  {
+    title: "Backend",
+    items: ["Frappe", "ERPNext", "Node.js", "Express.js"],
+    blurbLabel: "What I build with it",
+    blurb:
+      "RESTful API design and development · authentication and role-based access control · custom business logic · server-side scripting · database-driven applications · background jobs and task scheduling · caching and performance optimization · webhooks and event-driven workflows · third-party service and payment integrations · file handling and data import/export · automated emails and notifications · reporting and analytics · error handling, logging and debugging · scalable and maintainable service architecture",
+  },
+  {
+    title: "Frontend",
+    items: ["React.js", "Vue.js", "Tailwind CSS", "Bootstrap"],
+    blurbLabel: "What I build with it",
+    blurb:
+      "responsive, mobile-first user interfaces · reusable component-based architecture · single-page applications · client-side routing · local and global state management · REST API consumption with loading and error states · dynamic forms and input validation · authentication flows and protected routes · interactive dashboards and data tables · cross-browser compatibility · accessibility best practices · performance optimization with lazy loading and code splitting · clean, consistent and intuitive user experiences",
+  },
+  {
+    title: "Databases",
+    items: ["MariaDB", "MySQL", "MongoDB"],
+    blurbLabel: "What I do with it",
+    blurb:
+      "schema design and normalization · writing and optimizing complex queries · joins, subqueries and aggregations · indexing and query performance tuning · relational and document data modelling · defining relationships and constraints · transactions and data integrity · aggregation pipelines · data migration and transformation · backup and restoration · designing efficient data access for scalable applications",
+  },
+  {
+    title: "Tools & Platforms",
+    items: ["Git", "GitHub", "Linux", "Docker", "Postman", "JIRA", "VS Code"],
+    blurbLabel: "What I use it for",
+    blurb:
+      "version control with structured branching workflows · pull requests and code reviews · containerized development and consistent environments · API testing, documentation and debugging · issue tracking and sprint management · working on Linux servers and the command line · shell scripting for routine tasks · deployment and server configuration · log monitoring and troubleshooting · collaborating effectively within development teams",
+  },
 ]
 
 export const Skills = () => {
@@ -61,7 +88,7 @@ export const Skills = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {categories.map(({ title, items }, i) => (
+        {categories.map(({ title, items, blurb, blurbLabel }, i) => (
           <div
             key={title}
             data-aos="fade-up"
@@ -79,6 +106,11 @@ export const Skills = () => {
                 </span>
               ))}
             </div>
+            {blurb && (
+              <p className="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-muted">
+                <span className="font-semibold text-body">{blurbLabel}:</span> {blurb}
+              </p>
+            )}
           </div>
         ))}
       </div>

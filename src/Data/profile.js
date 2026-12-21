@@ -17,7 +17,7 @@ const profile = {
 
   // Shown as the stat strip under the hero text.
   stats: [
-    { value: "1.5+", label: "Years Exp" },
+    { value: "2+", label: "Years Exp" },
     { value: "700+", label: "Users Served" },
     { value: "8.1", label: "CGPA" },
   ],
@@ -27,7 +27,7 @@ const profile = {
   phone: "+91-9129172281",
 
   links: {
-    github: "https://github.com/shivamsingh",
+    github: "https://github.com/Shivam1Singh1",
     linkedin: "https://linkedin.com/in/shivamsingh",
 
     // TODO: paste real URLs — these render only once they are non-empty
