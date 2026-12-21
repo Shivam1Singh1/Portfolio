@@ -2,16 +2,165 @@
 @tailwind components;
 @tailwind utilities;
 
-/* body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-      sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+/* ───────────────────────────────────────────────────────────────────────────
+   Theme tokens. Light is the :root default; dark is applied by toggling the
+   `.dark` class on <html>.
+
+   Values are space-separated RGB channels so Tailwind can apply opacity
+   modifiers (bg-surface/70, bg-accent-500/15, …).
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --canvas: 248 250 252;   /* page background        */
+    --surface: 255 255 255;  /* cards                  */
+    --surface-2: 241 245 249;/* elevated / hover       */
+    --line: 226 232 240;     /* borders                */
+    --text: 15 23 42;        /* primary copy           */
+    --muted: 71 85 105;      /* secondary copy         */
+    --subtle: 148 163 184;   /* tertiary copy          */
+
+    --card-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+    --card-shadow-hover: 0 1px 2px rgb(15 23 42 / 0.05), 0 18px 40px -16px rgb(var(--accent-500) / 0.35);
+    --grid-line: rgb(15 23 42 / 0.055);
   }
-  
-  code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-      monospace;
-  } */
+
+  .dark {
+    --canvas: 2 6 23;
+    --surface: 15 23 42;
+    --surface-2: 30 41 59;
+    --line: 36 50 72;
+    --text: 241 245 249;
+    --muted: 148 163 184;
+    --subtle: 100 116 139;
+
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --card-shadow-hover: 0 0 40px -12px rgb(var(--accent-500) / 0.5);
+    --grid-line: rgb(148 163 184 / 0.09);
+  }
+
+  /* ── Accent: VIOLET ───────────────────────────────────────────────
+     The single site accent. To re-hue the whole site, change only these
+     values — every accent-coloured element reads from them.
+     ─────────────────────────────────────────────────────────────────── */
+  :root {
+    --accent-50: 245 243 255;
+    --accent-100: 237 233 254;
+    --accent-200: 221 214 254;
+    --accent-300: 196 181 253;
+    --accent-400: 167 139 250;
+    --accent-500: 139 92 246;
+    --accent-600: 124 58 237;
+    --accent-700: 109 40 217;
+    --accent-800: 91 33 182;
+    --accent-900: 76 29 149;
+    /* secondary hue (fuchsia) — gradients and the second background orb */
+    --accent2-300: 240 171 252;
+    --accent2-400: 232 121 249;
+    --accent2-500: 217 70 239;
+    --accent2-600: 192 38 211;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-body font-sans antialiased;
+    /* Colour changes should feel deliberate, not instant */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-accent-500/30 text-body;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-canvas;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-solid border-canvas bg-subtle/50;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-subtle/80;
+  }
+
+  /* Never let a long token (URL, tech name) force a horizontal scrollbar */
+  h1, h2, h3, p, li, a {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-line bg-surface/80 backdrop-blur-xl;
+    box-shadow: var(--card-shadow);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-accent-400/50;
+  }
+  .glass-hover:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r bg-clip-text text-transparent
+           from-slate-900 via-accent-600 to-accent2-600
+           dark:from-white dark:via-accent-200 dark:to-accent2-400;
+  }
+
+  /* Buttons — min-h-11 keeps every tap target at/above 44px on touch screens */
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
+           text-white bg-gradient-to-r from-accent-600 to-accent2-600
+           shadow-lg shadow-accent-600/25 transition-all duration-300
+           hover:shadow-xl hover:shadow-accent-600/40 hover:-translate-y-0.5
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line
+           bg-surface/60 px-5 py-3 text-sm font-semibold text-muted backdrop-blur
+           transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-400/50 hover:text-body
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .icon-btn {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-surface/60
+           text-muted transition-all duration-300
+           hover:-translate-y-1 hover:border-accent-400/50 hover:text-accent-500
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface2/70
+           px-2 py-0.5 font-mono text-[11px] text-muted;
+  }
+
+  /* Consistent horizontal rhythm for every section */
+  .shell {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-12 xl:px-20 2xl:px-28;
+  }
+}
+
+/* Fade the skill marquee out at both edges */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

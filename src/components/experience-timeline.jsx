@@ -1,74 +1,157 @@
-import { Briefcase, Calendar } from 'lucide-react'
+import { Briefcase, Calendar, GraduationCap, MapPin } from 'lucide-react'
+import SectionHeading from './SectionHeading'
 
 const experiences = [
-    {
-      title: "Software Development Intern",
-      company: "Shopflo",
-      duration: "Dec 2024 - Present",
-      type: "Internship",
-      description: "Working on enhancing system performance and implementing efficient backend solutions."
-    },
-    {
-      title: "Software Engineer Intern",
-      company: "SuperBolter",
-      duration: "May 2024 - Nov 2024",
-      type: "Internship",
-      description: "Optimized Ruby on Rails backend, reducing rendering time by 3% and improving overall performance. Contributed to scalable microservices architecture using Ruby on Rails, ReactJS, TailwindCSS, and MongoDB."
-    },
-    {
-        title: "Freelance Developer",
-        company: "Various Projects",
-        duration: "2024 - Present",
-        type: "Contract",
-        description: "Worked on multiple freelance projects, creating custom web solutions and collaborative platforms."
-      },
-    {
-      title: "Web Development Intern",
-      company: "BasketHunt Pvt Ltd",
-      duration: "Aug 2023 - Oct 2023",
-      type: "Internship",
-      description: "Developed and optimized the frontend of a full-stack web application using ReactJS and TailwindCSS. Enhanced mobile responsiveness for 5+ pages using Elementor on WordPress."
-    }
-  ];
-  
+  {
+    title: "Software Developer",
+    company: "Micro Crispr Pvt. Ltd.",
+    duration: "2026 - Present",
+    type: "Full-time",
+    location: "On-site",
+    current: true,
+    points: [
+      "Built an eLab application on Frappe/ERPNext — available as both a website and an app — to create, store and track experiments and templates digitally, with instant search and a full audit trail.",
+      "Developed an HRMS Android app with Vue.js on Frappe REST APIs, letting 700+ employees handle attendance, leave and approvals from their phones.",
+      "Integrated Zoho Cliq with ERPNext over REST APIs and webhooks, sending real-time approval notifications to team channels and removing manual follow-ups.",
+      "Customized ERPNext modules across Manufacturing, Stock, HRMS and Asset Management — turning requirements into custom doctypes, workflows and server-side logic.",
+    ],
+    stack: ["Python", "JavaScript", "Vue.js", "Frappe", "ERPNext", "MariaDB", "Docker", "Linux"],
+  },
+  {
+    title: "SDE Intern - Backend",
+    company: "BasketHunt Pvt. Ltd.",
+    duration: "Apr 2025 - Aug 2025",
+    type: "Internship",
+    location: "Remote",
+    points: [
+      "Built Node.js/Express REST APIs for an e-commerce platform, including bulk product upload to the warehouse, product deletion and other inventory operations — replacing slow one-by-one entry.",
+      "Worked with the team on efficient MongoDB handling and integration of backend modules, keeping inventory data consistent.",
+    ],
+    stack: ["Node.js", "Express.js", "MongoDB", "GitHub", "Postman"],
+  },
+  {
+    title: "MERN Intern",
+    company: "FreeEscape",
+    duration: "Jul 2024 - Nov 2024",
+    type: "Internship",
+    location: "Remote",
+    points: [
+      "Built responsive React.js UIs for the IIIT Kalyani Placement Portal and multiple event sites, including the Status Code 0 hackathon website.",
+      "Performed manual testing for UI responsiveness, input validation and defect identification across modules.",
+    ],
+    stack: ["React.js", "GitHub", "Manual Testing"],
+  },
+  {
+    title: "B.Tech, Computer Science and Engineering",
+    company: "IIIT Kalyani",
+    duration: "2021 - 2025",
+    type: "Education",
+    location: "Kalyani, WB",
+    points: [
+      "CGPA 8.1. Coursework across Data Structures and Algorithms, OOP, DBMS, Operating Systems and Software Testing.",
+      "Member of the CodeCubes Coding Club and the Training & Placement Cell; Hacktoberfest 2023 contributor.",
+    ],
+    stack: [],
+  },
+]
 
 export function ExperienceTimeline() {
   return (
-    <div className="py-10">
-        <h2 className="text-2xl font-extrabold text-white">Professional Journey</h2>
-        <p className="font-light text-gray-400 mb-4">Here are some of my skills</p>
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute -left-3 sm:left-1/2 transform sm:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-transparent via-gray-400 to-transparent"></div>
-          
-          {experiences.map((item, index) => (
-            <div key={index} className={`mb-16 flex justify-center ${index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
-              <div className={` w-ful md:w-5/12 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
-                <div className="bg-slate-900 rounded-lg p-6 shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-slate-700">
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="px-3 py-1 text-sm font-semibold rounded-full bg-slate-900 text-blue-300">
+    <section id="experience" className="py-16 sm:py-20">
+      <SectionHeading
+        eyebrow="Career"
+        title="Professional Journey"
+        subtitle="Where I've worked, and what I actually shipped there."
+      />
+
+      <div className="relative">
+        {/*
+          Rail sits on the left up to lg, then centres. Cards only alternate
+          from lg up — at md they'd be ~330px wide and the text would choke.
+        */}
+        <div className="absolute left-[9px] top-2 h-full w-px bg-gradient-to-b from-accent-500/60 via-line to-transparent lg:left-1/2 lg:-translate-x-1/2" />
+
+        {experiences.map((item, index) => {
+          const isEducation = item.type === 'Education'
+          const Icon = isEducation ? GraduationCap : Briefcase
+          const left = index % 2 === 0
+
+          return (
+            <div
+              key={item.company}
+              className={`relative mb-8 pl-8 sm:pl-10 sm:mb-10 lg:flex lg:pl-0 ${
+                left ? 'lg:justify-start' : 'lg:justify-end'
+              }`}
+            >
+              {/* Node */}
+              <span
+                className={`absolute left-0 top-5 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-canvas sm:top-6 lg:left-1/2 lg:-translate-x-1/2 ${
+                  item.current ? 'bg-emerald-500' : 'bg-accent-500'
+                }`}
+              >
+                {item.current && (
+                  <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                )}
+              </span>
+
+              <div className={`min-w-0 lg:w-[47%] ${left ? 'lg:pr-2' : 'lg:pl-2'}`}>
+                <article
+                  data-aos="fade-up"
+                  data-aos-duration="600"
+                  className="glass glass-hover rounded-2xl p-4 sm:p-6"
+                >
+                  <div className="mb-3 flex flex-wrap items-center gap-2">
+                    <span className="rounded-full border border-accent-400/40 bg-accent-500/15 px-2.5 py-1 text-[11px] font-semibold text-accent-700 sm:px-3 sm:text-xs dark:text-accent-200">
                       {item.type}
                     </span>
-                    <div className="flex items-center text-gray-400">
-                      <Calendar className="w-4 h-4 mr-2" />
-                      <span className="text-sm">{item.duration}</span>
+                    {item.current && (
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 sm:px-3 sm:text-xs dark:text-emerald-300">
+                        Current
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-subtle sm:ml-auto sm:text-xs">
+                      <Calendar className="h-3.5 w-3.5 shrink-0" />
+                      {item.duration}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-base font-bold text-body sm:text-lg">{item.title}</h3>
+
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-accent-600 dark:text-accent-300">
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {item.company}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-subtle">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                      {item.location}
+                    </span>
+                  </div>
+
+                  <ul className="mt-4 space-y-2">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-2.5 text-[13px] leading-relaxed text-muted sm:text-sm">
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent-500" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {item.stack.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
+                      {item.stack.map((tech) => (
+                        <span key={tech} className="chip">
+                          {tech}
+                        </span>
+                      ))}
                     </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-gray-400 mb-4">{item.description}</p>
-                  <div className="flex items-center text-blue-400">
-                    <Briefcase className="w-5 h-5 mr-2" />
-                    <span className="text-sm font-medium">{item.company}</span>
-                  </div>
-                </div>
+                  )}
+                </article>
               </div>
-              {/* Timeline dot */}
-              <div className="absolute -left-5 sm:left-1/2 transform sm:-translate-x-1/2 w-4 h-4 rounded-full bg-blue-500 border-4 border-gray-900"></div>
-              </div>
-          ))}
-        </div>
-      
-    </div>
+            </div>
+          )
+        })}
+      </div>
+    </section>
   )
 }
-

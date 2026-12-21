@@ -1,27 +1,38 @@
-
-import hr from "../assets/curve-hr.svg";
-import ProjectCard from './ProjectCard';
-import ProjectData from '../Data/ProjectData.js';
-
-
-
+import ProjectCard from './ProjectCard'
+import ProjectData from '../Data/ProjectData.js'
+import SectionHeading from './SectionHeading'
+import profile from '../Data/profile'
+import { ArrowUpRight } from 'lucide-react'
 
 const Projects = () => {
   return (
-    <div id="certs" className="mt-4 text-white">
-    <h1 className="text-2xl font-bold">Projects</h1>
-    <p className="font-light text-gray-400">Here are some of my Projects</p>
+    <section id="projects" className="py-16 sm:py-20">
+      <SectionHeading
+        eyebrow="Work"
+        title="Featured Projects"
+        subtitle="Things I built end to end — from schema and API design through to the UI."
+      />
 
-    {/* <div className="flex flex-col md:flex-row flex-wrap mt-4 gap-5"> */}
-    <div className="grid grid-cols-1 md:grid-cols-4 sm:grid-cols-2 justify-center mt-4 gap-5">
-        {
-            ProjectData.map(({name, desc, github_link, deployed_link, img, Another_Ui}) => {
-                return <ProjectCard key={name} name={name} desc={desc} github_link={github_link} deployed_link={deployed_link} img={img} Another_Ui={Another_Ui}  />
-            })
-        }
-    </div>
-    <img src={hr} className="w-full mt-8 md:h-2" alt="hr" />
-</div>
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+        {ProjectData.map((project, i) => (
+          <ProjectCard key={project.name} index={i} {...project} />
+        ))}
+      </div>
+
+      {profile.links.github && (
+        <div className="mt-8 text-center sm:mt-10">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            See more on GitHub
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      )}
+    </section>
   )
 }
 

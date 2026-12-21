@@ -1,73 +1,78 @@
-function ProjectCard(props) {
+import { Github, ExternalLink } from 'lucide-react'
+
+function ProjectCard({ name, desc, stack = [], year, github_link, deployed_link, img, index = 0 }) {
+  const hasLinks = Boolean(github_link || deployed_link)
+
   return (
-    <div
+    <article
       data-aos="fade-up"
-      data-aos-duration="500"
-      data-aos-offset="100"
-      className="relative h-full  bg-slate-800 rounded-3xl p-px before:absolute before:w-60 before:h-80 before:-left-40 before:-top-40 before:bg-slate-400 before:rounded-full before:opacity-0 before:pointer-events-none before:transition-opacity before:duration-500 before:translate-x-[var(--mouse-x)] before:translate-y-[var(--mouse-y)] before:group-hover:opacity-100 before:z-10 before:blur-[100px] after:absolute after:w-[200px] after:h-96 after:-left-48 after:-top-48 after:bg-indigo-100 after:rounded-full after:opacity-0 after:pointer-events-none after:transition-opacity after:duration-500 after:translate-x-[var(--mouse-x)] after:translate-y-[var(--mouse-y)] after:hover:opacity-10 after:z-30 after:blur-[100px] overflow-hidden"
+      data-aos-duration="600"
+      data-aos-delay={index * 70}
+      className="glass glass-hover group relative flex flex-col overflow-hidden rounded-2xl"
     >
-      <div className="relative h-full bg-slate-900 p-4 pb-6 rounded-[inherit] z-20 overflow-hidden">
-        <div
-          className="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 translate-z-0 bg-slate-800 rounded-full blur-[80px]"></div>
-        </div>
-        <div className="flex flex-col h-full items-center text-center ">
-          <div className="relative inline-flex mb-2">
-            <div
-              className="w-[70%] h-[60%] absolute inset-0 m-auto -translate-y-[10%] blur-3xl -z-10 rounded-full bg-indigo-600"
-              aria-hidden="true"
-            ></div>
-            <img
-              className="inline-flex rounded-md hover:scale-105 transition-all duration-500 cursor-pointer "
-              src={props.img}
-              width="300"
-              height="200"
-              alt="Card 01"
-            />
-          </div>
-
-          <div className="grow mb-5">
-            <h2 className="text-xl text-slate-200 font-bold mb-">
-              {props.name}
-            </h2>
-            <p className="text-sm text-slate-500">{props.desc}</p>
-          </div>
-
-          <div className="flex gap-4">
-            <a
-              href={props.github_link}
-              className="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-300 focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-300 dark:focus-visible:ring-slate-600 transition-colors duration-150"
-            >
-              <span>Github</span>
-            </a>
-            {
-              props.deployed_link && (
-                <a
-                href={props.deployed_link}
-                className="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-300 focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-300 dark:focus-visible:ring-slate-600 transition-colors duration-150"
-              >
-                <span>Link</span>
-              </a>
-              )
-            }
-           
-            {
-              props.Another_Ui && (
-                <a
-              href={props.Another_Ui}
-              className="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-300 focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-300 dark:focus-visible:ring-slate-600 transition-colors duration-150"
-            >
-              <span>Another Ui</span>
-            </a>
-              )
-            }
-          </div>
-        </div>
+      {/* Cover */}
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
+        <img
+          src={img}
+          alt={name}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+        />
+        {/* Scrim so the cover blends into the card in both themes */}
+        <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
+        {year && (
+          <span className="absolute right-3 top-3 rounded-full border border-line bg-canvas/80 px-2.5 py-1 font-mono text-[10px] text-muted backdrop-blur sm:px-3 sm:text-[11px]">
+            {year}
+          </span>
+        )}
       </div>
-    </div>
-  );
+
+      {/* Body */}
+      <div className="flex grow flex-col p-4 sm:p-6">
+        <h3 className="font-display text-lg font-bold text-body transition-colors group-hover:text-accent-600 sm:text-xl dark:group-hover:text-accent-300">
+          {name}
+        </h3>
+        <p className="mt-2 grow text-[13px] leading-relaxed text-muted sm:text-sm">{desc}</p>
+
+        {stack.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
+            {stack.map((tech) => (
+              <span key={tech} className="chip">
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {hasLinks && (
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5 sm:gap-3">
+            {github_link && (
+              <a
+                href={github_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line bg-surface2/60 px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:border-accent-400/50 hover:text-body"
+              >
+                <Github className="h-4 w-4" />
+                Code
+              </a>
+            )}
+            {deployed_link && (
+              <a
+                href={deployed_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-accent-400/40 bg-accent-500/15 px-3 py-1.5 text-sm font-medium text-accent-700 transition-colors hover:bg-accent-500/25 dark:text-accent-200 dark:hover:text-white"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Live Demo
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  )
 }
 
-export default ProjectCard;
+export default ProjectCard
